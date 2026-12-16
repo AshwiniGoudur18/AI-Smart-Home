@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Smart Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🏠 AI Smart Home</h1>
+        <p>Smart Appliance Usage Optimization System</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Electricity Usage Calculator</h2>
+
+        <label>Appliance Name</label>
+        <select id="appliance">
+            <option value="Fan">Fan</option>
+            <option value="AC">AC</option>
+            <option value="TV">TV</option>
+            <option value="Light">Light</option>
+            <option value="Refrigerator">Refrigerator</option>
+        </select>
+
+        <label>Power (Watts)</label>
+        <input type="number" id="watt" placeholder="Enter watts">
+
+        <label>Daily Usage (Hours)</label>
+        <input type="number" id="hours" placeholder="Enter hours">
+
+        <label>Electricity Rate (₹ per unit)</label>
+        <input type="number" id="rate" value="7">
+
+        <button onclick="calculateUsage()">Calculate</button>
+
+        <div id="result"></div>
+<footer class="footer">
+    <a href="#" onclick="openCard('about'); return false;">About Us</a>
+
+    <a href="#" onclick="openCard('powered'); return false;">Powered By</a>
+
+    <a href="#" onclick="openCard('contact'); return false;">Contact Us</a>
+</footer>
+
+<div id="about" class="popup">
+    <div class="popup-card">
+        <span onclick="closeCard('about')">×</span>
+        <h2>About Us</h2>
+        <p>Developed by: Ashwini</p>
+        <p>BCA – Artificial Intelligence and Machine Learning</p>
+        <p>AI Smart Home</p>
+        <p>Smart Appliance Usage Optimization System</p>
+    </div>
+</div>
+
+<div id="powered" class="popup">
+    <div class="popup-card">
+        <span onclick="closeCard('powered')">×</span>
+        <h2>Powered By</h2>
+        <p>HTML | CSS | JavaScript</p>
+        <p>Python Flask | SQLite Database</p>
+    </div>
+</div>
+
+<div id="contact" class="popup">
+    <div class="popup-card">
+        <span onclick="closeCard('contact')">×</span>
+        <h2>Contact Us</h2>
+        <p>Email:</p>
+        <a href="mailto:ashwinigoudur@gmail.com">
+            ashwinigoudur@gmail.com
+        </a>
+    </div>
+</div>
+    
+        <script src="script.js"></script>
+
+</body>
+</html>
