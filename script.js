@@ -5,7 +5,11 @@ async function calculateUsage() {
     let hours = Number(document.getElementById("hours").value);
     let rate = Number(document.getElementById("rate").value);
 
-    if (watt <= 0 || hours <= 0 || hours > 24 || rate <= 0) {
+    if (
+        !Number.isFinite(watt) || watt <= 0 ||
+        !Number.isFinite(hours) || hours <= 0 || hours > 24 ||
+        !Number.isFinite(rate) || rate <= 0
+    ) {
         alert("Please enter valid values");
         return;
     }
@@ -24,6 +28,10 @@ async function calculateUsage() {
             })
         });
 
+        if (!response.ok) {
+            throw new Error("Server returned an error");
+        }
+
         let data = await response.json();
 
         document.getElementById("result").innerHTML =
@@ -36,6 +44,7 @@ async function calculateUsage() {
         alert("Something went wrong. Please try again.");
     }
 }
+
 function openCard(id) {
     document.getElementById(id).style.display = "flex";
 }
@@ -43,3 +52,17 @@ function openCard(id) {
 function closeCard(id) {
     document.getElementById(id).style.display = "none";
 }
+
+document.addEventListener("click", function (event) {
+    if (event.target.classList && event.target.classList.contains("popup")) {
+        event.target.style.display = "none";
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        document.querySelectorAll(".popup").forEach(function (popup) {
+            popup.style.display = "none";
+        });
+    }
+});
